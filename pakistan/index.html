@@ -55,7 +55,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .fan-card img{display:block;width:100%;height:100%;object-fit:cover}
 .fan-card[data-pos="0"]{z-index:3;transform:none;cursor:default}
 .fan-card[data-pos="1"]{z-index:2;transform:translateX(22%) rotate(7deg) scale(.9);filter:brightness(.82)}
-.fan-card[data-pos="2"]{z-index:1;transform:translateX(-22%) rotate(-7deg) scale(.9);filter:brightness(.82)}
+.fan-card[data-pos="3"]{z-index:1;transform:translateX(-22%) rotate(-7deg) scale(.9);filter:brightness(.82)}
+.fan-card[data-pos="2"]{z-index:0;transform:scale(.8);opacity:0;pointer-events:none}
 .fan-card:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
 .fan-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
 .fan-arrow{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
@@ -132,7 +133,7 @@ footer{background:var(--ink);color:#9d9396;text-align:center;padding:0 0 48px;fo
 footer .m{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.04em;color:#fff;margin-bottom:10px}
 @media (max-width:980px){.pk{grid-template-columns:1fr 1fr}.offer{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
- .mag{grid-template-columns:1fr}.fan{max-width:360px;margin:0 auto!important}
+ .mag{grid-template-columns:1fr}.fan{max-width:360px;margin:0 auto!important}.fan-stack{width:66%}
  .cities{grid-template-columns:repeat(3,1fr)}
  .stats{grid-template-columns:1fr 1fr}
  .dd{grid-template-columns:1fr}
@@ -174,10 +175,11 @@ footer .m{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);letter-s
         <button type="button" class="fan-card" data-cap="The Colour Issue, Jan/Feb 2027. Global edition, Rs 3,100 on the cover."><img src="../assets/pakistan/cover-janfeb-2027.jpg" alt="Between the Covers, The Colour Issue, January/February 2027 global edition" width="800" height="1035"></button>
         <button type="button" class="fan-card" data-cap="The Done Issue, Nov/Dec 2026, with Lindura."><img src="../assets/pakistan/cover-done.jpg" alt="Between the Covers, The Done Issue, November/December 2026, featuring Lindura" width="600" height="777" loading="lazy"></button>
         <button type="button" class="fan-card" data-cap="Possessed, with Anna Lambe."><img src="../assets/pakistan/cover-possessed.jpg" alt="Between the Covers, Possessed, featuring Anna Lambe" width="600" height="777" loading="lazy"></button>
+        <button type="button" class="fan-card" data-cap="The Marbella edition, Jan/Feb 2025, with Sheikha Mahra."><img src="../assets/pakistan/cover-marbella-2025.jpg" alt="Between the Covers, Marbella edition, January/February 2025, featuring Sheikha Mahra" width="800" height="1035" loading="lazy"></button>
       </div>
       <div class="fan-nav">
         <button type="button" class="fan-arrow" data-dir="-1" aria-label="Previous cover">&#8249;</button>
-        <span class="fan-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fan-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <button type="button" class="fan-arrow" data-dir="1" aria-label="Next cover">&#8250;</button>
       </div>
       <figcaption class="cap" id="fan-cap" aria-live="polite">The Colour Issue, Jan/Feb 2027. Global edition, Rs 3,100 on the cover.</figcaption>
@@ -342,8 +344,8 @@ footer .m{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);letter-s
 <footer><div class="m">Between the Covers</div>Pakistan · Canada · United States · UAE · Spain · Curaçao</footer>
 <script>
 (()=>{const st=document.getElementById('fan');if(!st)return;const cards=[...st.querySelectorAll('.fan-card')],dots=[...document.querySelectorAll('.fan-dots i')],cap=document.getElementById('fan-cap');let cur=0;
-const show=i=>{cur=(i+cards.length)%cards.length;cards.forEach((c,k)=>{const pos=(k-cur+cards.length)%cards.length;c.dataset.pos=pos;c.setAttribute('aria-current',pos===0?'true':'false');c.tabIndex=pos===0?-1:0;c.setAttribute('aria-label',pos===0?'':'Show '+c.querySelector('img').alt)});dots.forEach((d,k)=>d.classList.toggle('on',k===cur));cap.textContent=cards[cur].dataset.cap};
-let swiped=false;cards.forEach((c,k)=>c.addEventListener('click',()=>{if(swiped){swiped=false;return}if(+c.dataset.pos)show(k)}));
+const show=i=>{cur=(i+cards.length)%cards.length;cards.forEach((c,k)=>{const pos=(k-cur+cards.length)%cards.length;c.dataset.pos=pos;c.setAttribute('aria-current',pos===0?'true':'false');const n=cards.length,side=pos===1||pos===n-1;c.tabIndex=side?0:-1;c.setAttribute('aria-hidden',pos===0||side?'false':'true');c.setAttribute('aria-label',pos===0?'':'Show '+c.querySelector('img').alt)});dots.forEach((d,k)=>d.classList.toggle('on',k===cur));cap.textContent=cards[cur].dataset.cap};
+let swiped=false;cards.forEach((c,k)=>c.addEventListener('click',()=>{if(swiped){swiped=false;return}const q=+c.dataset.pos;if(q===1||q===cards.length-1)show(k)}));
 document.querySelectorAll('.fan-arrow').forEach(b=>b.addEventListener('click',()=>show(cur+ +b.dataset.dir)));
 st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 let x0=null;st.addEventListener('pointerdown',e=>{x0=e.clientX});st.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){swiped=true;setTimeout(()=>swiped=false,50);show(cur+(dx<0?1:-1))}});

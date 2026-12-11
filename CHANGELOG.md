@@ -1,5 +1,9 @@
 # Between the Covers — Media Kit · Change Log
 
+## 11 Dec 2026: cover fixes
+- Lindura cover: removed the 4px white strip on the right edge (bad crop). Fixed on the main, Canada, US and Curaçao kits and their PDFs.
+- Pakistan kit: added the Marbella edition (Jan/Feb 2025, Sheikha Mahra) to the cover fan, now 4 covers with the previous cover on the left. Fixed a 15px sideways scroll on phones.
+
 ## 11 December 2026 — Cover fan you can flip
 
 - Hero cover fan on the main, Canada, US and Curaçao kits now leads with The Colour Issue (Jan/Feb 2027), with Lindura (The Done Issue), Anna Lambe (Possessed) and Tracy Moore behind. Tap a back cover, swipe, or use the arrows; the caption follows. Code in sales.js; new files assets/covers/colour-janfeb-2027.jpg and possessed-anna-lambe.jpg.
