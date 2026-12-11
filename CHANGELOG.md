@@ -1,5 +1,12 @@
 # Between the Covers — Media Kit · Change Log
 
+## 11 December 2026 — One kit per country
+
+- New pages, each with its own currency, offer, rates and PDF: /canada/ (CAD, Body Issue page C$2,500 with a Dad Diaries Story, the C$950 to C$9,500 ladder), /us/ (USD, starts with the US$1,250 digital feature), /curacao/ (USD, the US$1,500 launch rate). /pakistan/ (PKR) comes in from the Pakistan branch, retitled "BTC Media Kit 2027 · Pakistan".
+- Country pages are built from index.html by tools/build-country-kits.py. Edit index.html, run the script, regenerate the PDFs. They are noindex and not linked from the main kit or each other, so each buyer sees one set of prices.
+- Country pages add Listening Corner audio rates, the digital feature, dedicated email and Reel prices, and a "Book a 30-minute call" link.
+- Main kit: deadline row now Mar/Apr 2027 (book by 18 December, artwork by 4 January); the calendar highlights Mar/Apr.
+
 ## 4 December 2026 — Media kit 2027
 
 - Page title now reads "BTC Media Kit 2027" (browser tab and PDF title), the nav label reads "Media kit 2027", and the social share title ends "BTC Media Kit 2027". Dated facts (sources, issue captions) keep their real 2026 dates. Regenerated the PDF.
