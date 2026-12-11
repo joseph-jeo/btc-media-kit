@@ -1,5 +1,11 @@
 # Between the Covers — Media Kit · Change Log
 
+## 11 December 2026 — Cover fan you can flip
+
+- Hero cover fan on the main, Canada, US and Curaçao kits now leads with The Colour Issue (Jan/Feb 2027), with Lindura (The Done Issue), Anna Lambe (Possessed) and Tracy Moore behind. Tap a back cover, swipe, or use the arrows; the caption follows. Code in sales.js; new files assets/covers/colour-janfeb-2027.jpg and possessed-anna-lambe.jpg.
+- Pakistan kit: same idea with Jan/Feb, Done and Possessed.
+- PDFs regenerated.
+
 ## 11 December 2026 — One kit per country
 
 - New pages, each with its own currency, offer, rates and PDF: /canada/ (CAD, Body Issue page C$2,500 with a Dad Diaries Story, the C$950 to C$9,500 ladder), /us/ (USD, starts with the US$1,250 digital feature), /curacao/ (USD, the US$1,500 launch rate). /pakistan/ (PKR) comes in from the Pakistan branch, retitled "BTC Media Kit 2027 · Pakistan".
