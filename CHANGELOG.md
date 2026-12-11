@@ -11,6 +11,11 @@
 
 - Page title now reads "BTC Media Kit 2027" (browser tab and PDF title), the nav label reads "Media kit 2027", and the social share title ends "BTC Media Kit 2027". Dated facts (sources, issue captions) keep their real 2026 dates. Regenerated the PDF.
 
+## 3 December 2026 — Listening Corner audio ads
+
+- Web & digital rates: Listening Corner host read $750 (one narrated story or partner show, read by our host before or after it) and Listening Corner sponsor $2,500 (host reads on every story in the issue, one brand only).
+- PDF regenerated.
+
 ## 7 November 2026 — Google search reach
 
 - Added a second proof row from Google Search Console (6 Nov 2025 to 5 Nov 2026): 232k search appearances (232,606), 86x more appearances a month (662 in Nov 2025, 56,915 in Sept 2026), readers clicking through from 90 countries. Clicks over the year: 4,182 (not shown).
