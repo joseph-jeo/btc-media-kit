@@ -133,3 +133,32 @@
   // An email click is an intent signal, never a submitted lead or confirmed sale.
   update();
 })();
+
+// Cover fan in the hero: tap a back cover, swipe, or use the arrows.
+(() => {
+  const st = document.getElementById('fan');
+  if (!st) return;
+  const cards = [...st.querySelectorAll('.fan-card')];
+  const cap = document.getElementById('fan-cap');
+  let cur = 0, x0 = null, swiped = false;
+  const show = i => {
+    cur = (i + cards.length) % cards.length;
+    cards.forEach((c, k) => {
+      const pos = (k - cur + cards.length) % cards.length;
+      c.dataset.pos = pos;
+      c.tabIndex = pos === 1 || pos === cards.length - 1 ? 0 : -1;
+      c.setAttribute('aria-label', pos === 0 ? '' : 'Show ' + c.querySelector('img').alt);
+    });
+    cap.textContent = cards[cur].dataset.cap;
+  };
+  cards.forEach((c, k) => c.addEventListener('click', () => { if (swiped) { swiped = false; return; } if (+c.dataset.pos) show(k); }));
+  document.querySelectorAll('.fan-arrow').forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.dir)));
+  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  st.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  st.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { swiped = true; setTimeout(() => { swiped = false; }, 50); show(cur + (dx < 0 ? 1 : -1)); }
+  });
+  show(0);
+})();
