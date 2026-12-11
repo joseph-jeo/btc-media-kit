@@ -50,7 +50,20 @@ section{padding:clamp(64px,9vw,120px) 0}
 .channels{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#f4e9ea}
 /* magazine */
 .mag{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
-.mag .cover{display:block;width:100%;height:auto;box-shadow:0 20px 44px rgba(0,0,0,.25)}
+.fan-stack{position:relative;width:74%;margin:8px auto 0;aspect-ratio:800/1035;touch-action:pan-y}
+.fan-card{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s,box-shadow .5s;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.fan-card img{display:block;width:100%;height:100%;object-fit:cover}
+.fan-card[data-pos="0"]{z-index:3;transform:none;cursor:default}
+.fan-card[data-pos="1"]{z-index:2;transform:translateX(22%) rotate(7deg) scale(.9);filter:brightness(.82)}
+.fan-card[data-pos="2"]{z-index:1;transform:translateX(-22%) rotate(-7deg) scale(.9);filter:brightness(.82)}
+.fan-card:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.fan-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.fan-arrow{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+.fan-arrow:hover{border-color:var(--ink)}
+.fan-dots{display:flex;gap:8px}.fan-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.fan-dots i.on{background:var(--ink)}
+.fan .cap{text-align:center}
+@media (prefers-reduced-motion:reduce){.fan-card{transition:none}}
+@media print{.fan-nav{display:none}}
 .cap{font-size:.8rem;color:var(--mute);margin-top:10px}
 .facts{margin-top:28px;border-top:1.5px solid var(--ink)}
 .facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
@@ -119,7 +132,7 @@ footer{background:var(--ink);color:#9d9396;text-align:center;padding:0 0 48px;fo
 footer .m{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.04em;color:#fff;margin-bottom:10px}
 @media (max-width:980px){.pk{grid-template-columns:1fr 1fr}.offer{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
- .mag{grid-template-columns:1fr}.mag .cover{max-width:340px}
+ .mag{grid-template-columns:1fr}.fan{max-width:360px;margin:0 auto!important}
  .cities{grid-template-columns:repeat(3,1fr)}
  .stats{grid-template-columns:1fr 1fr}
  .dd{grid-template-columns:1fr}
@@ -156,9 +169,18 @@ footer .m{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);letter-s
 
 <section>
   <div class="wrap mag">
-    <figure style="margin:0">
-      <img class="cover" src="../assets/pakistan/cover-janfeb-2027.jpg" alt="Between the Covers, The Colour Issue, January/February 2027 global edition" width="800" height="1035" loading="lazy">
-      <figcaption class="cap">The Colour Issue, Jan/Feb 2027. Global edition, Rs 3,100 on the cover.</figcaption>
+    <figure class="fan" style="margin:0">
+      <div class="fan-stack" id="fan" role="group" aria-roledescription="carousel" aria-label="Recent covers. Tap a cover or use the arrows to flip through.">
+        <button type="button" class="fan-card" data-cap="The Colour Issue, Jan/Feb 2027. Global edition, Rs 3,100 on the cover."><img src="../assets/pakistan/cover-janfeb-2027.jpg" alt="Between the Covers, The Colour Issue, January/February 2027 global edition" width="800" height="1035"></button>
+        <button type="button" class="fan-card" data-cap="The Done Issue, Nov/Dec 2026, with Lindura."><img src="../assets/pakistan/cover-done.jpg" alt="Between the Covers, The Done Issue, November/December 2026, featuring Lindura" width="600" height="777" loading="lazy"></button>
+        <button type="button" class="fan-card" data-cap="Possessed, with Anna Lambe."><img src="../assets/pakistan/cover-possessed.jpg" alt="Between the Covers, Possessed, featuring Anna Lambe" width="600" height="777" loading="lazy"></button>
+      </div>
+      <div class="fan-nav">
+        <button type="button" class="fan-arrow" data-dir="-1" aria-label="Previous cover">&#8249;</button>
+        <span class="fan-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button type="button" class="fan-arrow" data-dir="1" aria-label="Next cover">&#8250;</button>
+      </div>
+      <figcaption class="cap" id="fan-cap" aria-live="polite">The Colour Issue, Jan/Feb 2027. Global edition, Rs 3,100 on the cover.</figcaption>
     </figure>
     <div>
       <p class="kicker">Who we are</p>
@@ -318,5 +340,14 @@ footer .m{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);letter-s
 </section>
 </main>
 <footer><div class="m">Between the Covers</div>Pakistan · Canada · United States · UAE · Spain · Curaçao</footer>
+<script>
+(()=>{const st=document.getElementById('fan');if(!st)return;const cards=[...st.querySelectorAll('.fan-card')],dots=[...document.querySelectorAll('.fan-dots i')],cap=document.getElementById('fan-cap');let cur=0;
+const show=i=>{cur=(i+cards.length)%cards.length;cards.forEach((c,k)=>{const pos=(k-cur+cards.length)%cards.length;c.dataset.pos=pos;c.setAttribute('aria-current',pos===0?'true':'false');c.tabIndex=pos===0?-1:0;c.setAttribute('aria-label',pos===0?'':'Show '+c.querySelector('img').alt)});dots.forEach((d,k)=>d.classList.toggle('on',k===cur));cap.textContent=cards[cur].dataset.cap};
+let swiped=false;cards.forEach((c,k)=>c.addEventListener('click',()=>{if(swiped){swiped=false;return}if(+c.dataset.pos)show(k)}));
+document.querySelectorAll('.fan-arrow').forEach(b=>b.addEventListener('click',()=>show(cur+ +b.dataset.dir)));
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let x0=null;st.addEventListener('pointerdown',e=>{x0=e.clientX});st.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){swiped=true;setTimeout(()=>swiped=false,50);show(cur+(dx<0?1:-1))}});
+show(0)})();
+</script>
 </body>
 </html>
