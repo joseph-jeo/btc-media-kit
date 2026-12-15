@@ -2,7 +2,7 @@
 
 ## 14 Dec 2026: Body Issue dates
 - Body Issue (Mar/Apr 2027) now books and takes artwork until 16 January 2027, four days before it prints on 20 January. Replaces 18 December and 4 January. Pakistan kit "To print" now 20 Jan 2027.
-- General deadline rule on all kits: book and send artwork 4 days before the issue prints; design is included on the same deadline.
+- Standard deadline rule is unchanged on all kits: book 4 weeks before print, send artwork 2 weeks before, book 6 weeks ahead if we design it. The 16 January date applies to the Body Issue only (Joseph, 15 Dec 2026).
 - PDFs still show the old dates until regenerated.
 
 ## 11 Dec 2026: cover fixes
