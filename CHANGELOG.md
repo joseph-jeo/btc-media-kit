@@ -1,5 +1,10 @@
 # Between the Covers — Media Kit · Change Log
 
+## 14 Dec 2026: Body Issue dates
+- Body Issue (Mar/Apr 2027) now books and takes artwork until 16 January 2027, four days before it prints on 20 January. Replaces 18 December and 4 January. Pakistan kit "To print" now 20 Jan 2027.
+- Standard deadline rule is unchanged on all kits: book 4 weeks before print, send artwork 2 weeks before, book 6 weeks ahead if we design it. The 16 January date applies to the Body Issue only (Joseph, 15 Dec 2026).
+- PDFs still show the old dates until regenerated.
+
 ## 11 Dec 2026: cover fixes
 - Lindura cover: removed the 4px white strip on the right edge (bad crop). Fixed on the main, Canada, US and Curaçao kits and their PDFs.
 - Pakistan kit: added the Marbella edition (Jan/Feb 2025, Sheikha Mahra) to the cover fan, now 4 covers with the previous cover on the left. Fixed a 15px sideways scroll on phones.

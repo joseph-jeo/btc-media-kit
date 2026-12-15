@@ -164,7 +164,7 @@ def build(c):
 
 
 # ---------------------------------------------------------------- countries
-BODY_DATES = "Book by 18 December, artwork by 4 January, on stands in March."
+BODY_DATES = "Book and send artwork (or your decision) by 16 January, four days before print, on stands in March."
 
 CANADA = dict(
     slug="canada", name="Canada", cur="CAD", nav_offer="The Body Issue", skip="the Body Issue offer",
@@ -173,7 +173,7 @@ CANADA = dict(
     hero_cta="See the Body Issue page",
     offer=dict(
         kicker="Booking now · Mar/Apr 2027",
-        h2="The Body Issue.<br><em>Book by 18 December.</em>",
+        h2="The Body Issue.<br><em>Book by 16 January.</em>",
         lead="Our March/April issue is about the body she actually lives in, and the clinics, gyms, spas and brands that treat her like an adult rather than a before-and-after.",
         stat_n="6,000",
         stat_p="printed copies of every issue, sold on Canadian newsstands and read in five more countries.",
